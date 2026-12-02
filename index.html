@@ -181,16 +181,19 @@ a.contact::before,a.contact::after,.mini a:last-child::before,.mini a:last-child
 .name-footer .legend-text p+p{margin-block-start:.8em}
 .footer-invitation .email-address{overflow-wrap:anywhere}
 .name-footer .footer-invitation{max-width:34em;margin:clamp(24px,5vw,48px) auto 18px;padding-inline:8px;text-align:center;line-height:1.35;color:#ffd28e;font-weight:600}
-.question-box{max-width:34em;margin:24px auto 0;text-align:left}
-.question-box summary{width:fit-content;margin-inline:auto;color:#ffd28e;font-weight:600;cursor:pointer}
-.question-box form{margin-top:14px;padding:clamp(12px,3vw,24px);border:1px solid #785a38;border-radius:8px;background:#100b09}
+.question-box{max-width:38em;margin:24px auto 0;text-align:left}
+.question-box summary{display:list-item;width:fit-content;margin-inline:auto;padding:.45em .8em;border:1px solid #a88152;border-radius:6px;background:#2c1d11;color:#ffd28e;font-weight:600;cursor:pointer}
+.question-box form{display:grid;gap:14px;margin-top:14px;padding:clamp(12px,3vw,24px);border:1px solid #785a38;border-radius:8px;background:#100b09}
+.question-box h2,.question-help{margin:0}
+.question-help{font-size:.9em}
+.question-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .question-box label{display:block;color:#ffd28e;font-weight:600}
-.question-box textarea{display:block;box-sizing:border-box;width:100%;margin-top:6px;padding:10px;resize:vertical;border:1px solid #a88152;border-radius:5px;background:#21150e;color:#fff0d3;font:inherit}
-.question-help,#question-status{margin:.6em 0;font-size:.9em}
-#question-status:empty{display:none}
-.question-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.55em .85em}
-.question-actions button,.question-actions a{font:inherit;color:#ffd28e}
-.question-actions a:focus-visible,.question-box summary:focus-visible,.question-box textarea:focus-visible{outline:2px solid #ffd28e;outline-offset:3px}
+.question-box :is(input,select,textarea){display:block;box-sizing:border-box;width:100%;margin-top:6px;padding:8px 10px;border:1px solid #a88152;border-radius:5px;background:#21150e;color:#fff0d3;font:inherit;font-size:max(16px,.85em)}
+.question-box textarea{resize:vertical}
+.question-box button{justify-self:start}
+.question-box button:disabled{opacity:.65;cursor:default}
+.question-box :focus-visible{outline:2px solid #ffd28e;outline-offset:3px}
+@media(max-width:600px){.question-fields{grid-template-columns:1fr}}
 </style>
 
 <style>
@@ -240,16 +243,32 @@ a.contact::before,a.contact::after,.mini a:last-child::before,.mini a:last-child
 </section><p class="footer-invitation">Если вам откликнулось одно из украшений или у вас есть вопросы, напишите мне на <span class="email-address">koshka2026@proton.me</span>. С удовольствием отвечу и помогу разобраться в деталях.</p>
 <a class="contact" href="https://vk.ru/since_history" target="_blank" rel="noopener">Написать мастеру</a>
 <details class="question-box">
-  <summary>Задать вопрос мастеру</summary>
+  <summary>Обсудить украшение</summary>
   <form id="master-question">
-    <label for="question-text">Ваш вопрос</label>
-    <textarea id="question-text" rows="4" maxlength="2000" required></textarea>
-    <p class="question-help">Скопируйте вопрос, затем вставьте его и отправьте в сообщениях ВКонтакте.</p>
-    <div class="question-actions">
-      <button type="submit">Скопировать вопрос</button>
-      <a href="https://vk.me/since_history" target="_blank" rel="noopener">Открыть сообщения ВКонтакте</a>
+    <h2>Расскажите о своём украшении</h2>
+    <p class="question-help">Имя и контакт обязательны. Заполните остальные поля, если уже знаете, чего хотите.</p>
+    <div class="question-fields">
+      <label>Как к вам обращаться? <input name="Имя" autocomplete="name" maxlength="120" required></label>
+      <label>Куда вам ответить? <input name="Контакт" placeholder="Почта или ссылка на профиль ВКонтакте" maxlength="250" required></label>
+      <label>Какое украшение вы хотите?
+        <select name="Украшение">
+          <option value="">Пока не решили</option><option>Колье</option><option>Серьги</option><option>Браслет</option><option>Комплект</option><option>Другое</option>
+        </select>
+      </label>
+      <label>Какой цвет металла вам ближе?
+        <select name="Цвет металла">
+          <option value="">Пока не решили</option><option>Золотистый</option><option>Серебристый</option><option>Оба</option><option>Другой</option>
+        </select>
+      </label>
+      <label>Какие камни вам нравятся? <input name="Камни" maxlength="300"></label>
+      <label>Что вам понравилось в галерее? <input name="Что понравилось" maxlength="300"></label>
     </div>
-    <p id="question-status" role="status"></p>
+    <label>Есть ли особые пожелания? <textarea name="Особые пожелания" rows="3" maxlength="2000"></textarea></label>
+    <label>Опишите украшение мечты или расскажите, на что оно должно быть похоже
+      <textarea name="Украшение мечты" rows="4" maxlength="3000"></textarea>
+    </label>
+    <button type="submit" disabled>Отправить мастеру</button>
+    <p class="question-help">Предпросмотр анкеты. Отправка пока не подключена.</p>
   </form>
 </details>
 </footer><dialog id="photo-viewer" aria-label="Увеличенная фотография">
@@ -389,24 +408,4 @@ document.querySelectorAll('.selected-work').forEach(button => {
 });
 
 if(location.hash==='#sverka'){openCategory('earrings',false);const i=groups.earrings.items.findIndex(item=>item[1]===208);openDetail(list.children[i],groups.earrings.items[i],false);window.addEventListener('load',()=>moveTo(panel),{once:true});} if(location.hash==='#nazvaniya'){openCategory('earrings',false);const i=groups.earrings.items.findIndex(item=>item[1]===22);openDetail(list.children[i],groups.earrings.items[i],false);window.addEventListener('load',()=>moveTo(panel),{once:true});} if(location.hash==='#tekst'){openCategory('necklaces',false);const i=groups.necklaces.items.findIndex(item=>item[1]===36);openDetail(list.children[i],groups.necklaces.items[i],false);window.addEventListener('load',()=>panel.querySelector('.product-story').scrollIntoView({block:'start'}),{once:true});} if(location.hash==='#polumesyats'){openCategory('necklaces',false);const index=groups.necklaces.items.findIndex(item=>item[1]===111);openDetail(list.children[index],groups.necklaces.items[index],false);window.addEventListener('load',()=>moveTo(panel),{once:true});} if(location.hash==='#kole')openCategory('necklaces'); if(location.hash==='#serdtse-vulkana'){openCategory('necklaces',false);const index=groups.necklaces.items.findIndex(item=>item[1]===51);openDetail(list.children[index],groups.necklaces.items[index],false);window.addEventListener('load',()=>moveTo(panel),{once:true});} if(location.hash==='#zimnie-sumerki'){openCategory('earrings',false);openDetail(list.firstElementChild,groups.earrings.items[0],false);window.addEventListener('load',()=>moveTo(panel),{once:true})}
-const questionForm = document.querySelector('#master-question');
-questionForm.addEventListener('submit', async (event) => {
-  event.preventDefault();
-  const field = document.querySelector('#question-text');
-  const status = document.querySelector('#question-status');
-  const question = field.value.trim();
-  if (!question) {
-    status.textContent = 'Введите вопрос.';
-    field.focus();
-    return;
-  }
-  try {
-    await navigator.clipboard.writeText(question);
-    status.textContent = 'Вопрос скопирован. Откройте ВКонтакте, вставьте его и отправьте.';
-  } catch {
-    field.focus();
-    field.select();
-    status.textContent = 'Текст выделен. Скопируйте его вручную и вставьте в сообщения ВКонтакте.';
-  }
-});
 </script></html>
