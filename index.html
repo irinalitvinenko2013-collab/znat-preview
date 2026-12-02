@@ -245,7 +245,7 @@ a.contact::before,a.contact::after,.mini a:last-child::before,.mini a:last-child
 <a class="contact" href="https://vk.ru/since_history" target="_blank" rel="noopener">Написать мастеру</a>
 <details class="question-box">
   <summary>Обсудить украшение</summary>
-  <form id="master-question">
+  <form id="master-question" method="post">
     <h2>Расскажите о своём украшении</h2>
     <p class="question-help">Имя и контакт обязательны. Заполните остальные поля, если уже знаете, чего хотите.</p>
     <div class="question-fields">
@@ -268,8 +268,9 @@ a.contact::before,a.contact::after,.mini a:last-child::before,.mini a:last-child
     <label>Опишите украшение мечты или расскажите, на что оно должно быть похоже
       <textarea name="Украшение мечты" rows="4" maxlength="3000"></textarea>
     </label>
+    <p class="question-help" id="question-data-note" hidden>Ответы и контакт передаются через Formspree мастеру, чтобы она могла связаться с вами по заявке.</p>
     <button type="submit" disabled>Отправить мастеру</button>
-    <p class="question-help">Предпросмотр анкеты. Отправка пока не подключена.</p>
+    <p class="question-help" id="question-status" role="status">Предпросмотр анкеты. Отправка пока не подключена.</p>
   </form>
 </details>
 </footer><dialog id="photo-viewer" aria-label="Увеличенная фотография">
@@ -409,4 +410,32 @@ document.querySelectorAll('.selected-work').forEach(button => {
 });
 
 if(location.hash==='#sverka'){openCategory('earrings',false);const i=groups.earrings.items.findIndex(item=>item[1]===208);openDetail(list.children[i],groups.earrings.items[i],false);window.addEventListener('load',()=>moveTo(panel),{once:true});} if(location.hash==='#nazvaniya'){openCategory('earrings',false);const i=groups.earrings.items.findIndex(item=>item[1]===22);openDetail(list.children[i],groups.earrings.items[i],false);window.addEventListener('load',()=>moveTo(panel),{once:true});} if(location.hash==='#tekst'){openCategory('necklaces',false);const i=groups.necklaces.items.findIndex(item=>item[1]===36);openDetail(list.children[i],groups.necklaces.items[i],false);window.addEventListener('load',()=>panel.querySelector('.product-story').scrollIntoView({block:'start'}),{once:true});} if(location.hash==='#polumesyats'){openCategory('necklaces',false);const index=groups.necklaces.items.findIndex(item=>item[1]===111);openDetail(list.children[index],groups.necklaces.items[index],false);window.addEventListener('load',()=>moveTo(panel),{once:true});} if(location.hash==='#kole')openCategory('necklaces'); if(location.hash==='#serdtse-vulkana'){openCategory('necklaces',false);const index=groups.necklaces.items.findIndex(item=>item[1]===51);openDetail(list.children[index],groups.necklaces.items[index],false);window.addEventListener('load',()=>moveTo(panel),{once:true});} if(location.hash==='#zimnie-sumerki'){openCategory('earrings',false);openDetail(list.firstElementChild,groups.earrings.items[0],false);window.addEventListener('load',()=>moveTo(panel),{once:true})}
+const orderForm = document.querySelector('#master-question');
+const orderEndpoint = orderForm.getAttribute('action');
+const orderButton = orderForm.querySelector('button[type=submit]');
+const orderStatus = document.querySelector('#question-status');
+if (orderEndpoint && /^https:\/\/formspree\.io\/f\/[a-z0-9]+$/i.test(orderEndpoint)) {
+  orderButton.disabled = false;
+  orderStatus.textContent = '';
+  document.querySelector('#question-data-note').hidden = false;
+  orderForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    orderButton.disabled = true;
+    orderStatus.textContent = 'Отправляем заявку…';
+    try {
+      const response = await fetch(orderEndpoint, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(orderForm)
+      });
+      if (!response.ok) throw new Error('Ошибка отправки');
+      orderForm.reset();
+      orderStatus.textContent = 'Заявка отправлена. Мастер свяжется с вами по указанному контакту.';
+    } catch {
+      orderStatus.textContent = 'Заявку не удалось отправить. Ваши ответы сохранены в форме. Попробуйте ещё раз.';
+    } finally {
+      orderButton.disabled = false;
+    }
+  });
+}
 </script></html>
