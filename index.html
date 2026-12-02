@@ -186,6 +186,7 @@ a.contact::before,a.contact::after,.mini a:last-child::before,.mini a:last-child
 .question-box form{display:grid;gap:14px;margin-top:14px;padding:clamp(12px,3vw,24px);border:1px solid #785a38;border-radius:8px;background:#100b09}
 .question-box h2,.question-help{margin:0}
 .question-help{font-size:.9em}
+.question-size-hint{display:block;margin-top:4px;color:#d6c4b1;font-size:.85em;font-weight:400}
 .question-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .question-box label{display:block;color:#ffd28e;font-weight:600}
 .question-box :is(input,select,textarea){display:block;box-sizing:border-box;width:100%;margin-top:6px;padding:8px 10px;border:1px solid #a88152;border-radius:5px;background:#21150e;color:#fff0d3;font:inherit;font-size:max(16px,.85em)}
@@ -263,7 +264,7 @@ a.contact::before,a.contact::after,.mini a:last-child::before,.mini a:last-child
       <label>Какие камни вам нравятся? <input name="Камни" maxlength="300"></label>
       <label>Что вам понравилось в галерее? <input name="Что понравилось" maxlength="300"></label>
     </div>
-    <label>Есть ли особые пожелания? <textarea name="Особые пожелания" rows="3" maxlength="2000"></textarea></label>
+    <label>Есть ли особые пожелания? <span class="question-size-hint">Например, короткое колье-чокер, колье 45 см или широкий браслет.</span><textarea name="Особые пожелания" rows="3" maxlength="2000"></textarea></label>
     <label>Опишите украшение мечты или расскажите, на что оно должно быть похоже
       <textarea name="Украшение мечты" rows="4" maxlength="3000"></textarea>
     </label>
